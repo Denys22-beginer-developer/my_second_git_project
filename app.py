@@ -1,24 +1,18 @@
-from flask import Flask
+from flask import Flask, render_template # Додали render_template
 
-# Ініціалізація додатка
 app = Flask(__name__)
 
-# 1. Головна сторінка (маршрут "/")
 @app.route("/")
 def home():
-    return "<h1>Вітання! Це мій перший сервер на Flask!</h1>"
+       # Передаємо просту змінну в шаблон
+       user = "Студент 1-го курсу"
+       return render_template("index.html", username=user)
 
-# 2. Сторінка "Про нас" (маршрут "/about")
 @app.route("/about")
 def about():
-    return "<p>Цей вебсайт створено студентом 1-го курсу на занятті з фреймворків.</p>"
+      # Створюємо список на Python, який передамо в HTML
+      tech_list = ["Git & GitHub", "Python", "Virtual Environments (venv)", "Flask Framework", "Jinja2 Templates"]
+      return render_template("about.html", technologies=tech_list)
 
-# 3. Динамічна сторінка, яка вітає користувача за іменем (маршрут "/user/<name>")
-@app.route("/user/<name>")
-def greet_user(name):
-    return f"<h2>Привіт, {name}! Ласкаво просимо на наш сервер.</h2>"
-
-# Запуск сервера в режимі налагодження (debug)
 if __name__ == "__main__":
-    app.run(debug=True)
-
+      app.run(debug=True)
